@@ -1,0 +1,7 @@
+firstPile, secondPile, isPlayer1Turn, expectedFinished
+0, 0, true, true
+0, 0, false, true
+1, 0, true, false
+0, 1, false, false
+1, 1, true, false
+2_147_483_647, 2_147_483_647, false, false
