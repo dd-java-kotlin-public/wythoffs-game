@@ -1,0 +1,7 @@
+firstPile, secondPile, isPlayer1Turn, fromFirstPile,fromSecondPile,expectedFirstPile,expectedSecondPile,expectedIsPlayer1Turn
+5, 3, true, 1, 0, 4, 3, false
+5, 3, false, 0, 2, 5, 1, true
+5, 3, true, 3, 3, 2, 0, false
+1, 1, false, 1, 1, 0, 0, true
+2_147_483_647, 2_147_483_647, true, 2_147_483_647, 0, 0, 2_147_483_647, false
+2_147_483_647, 2_147_483_647, false, 2_147_483_647, 2_147_483_647, 0, 0, true
