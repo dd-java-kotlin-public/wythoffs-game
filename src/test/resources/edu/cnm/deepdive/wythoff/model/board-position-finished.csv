@@ -1,0 +1,7 @@
+firstPile, secondPile, expectedFinished
+0, 0, true
+1, 0, false
+0, 1, false
+1, 1, false
+2_147_483_647, 0, false
+0, 2_147_483_647, false
