@@ -50,44 +50,45 @@ class HotColdPlayerStrategy(
             FINISHED_STATE_MESSAGE
         }
         val position = state.position
-        val destination = if (position.isCold()) {
+        val destination = if (position.isCold) {
             position.adjacentPositions.random()
         } else {
-            position.reachablePositions.first { it.isCold() }
+            position.reachablePositions.first { it.isCold }
         }
         return PlayerDecision.MoveDecision(position.moveTo(destination))
     }
 
-    private fun BoardPosition.isCold(): Boolean {
-        // TODO Check for position's hot/cold value in cache; if so, use cached value.
-        return reachablePositions.none { it.isCold() }
-        // TODO Add hot/cold value for position to cache.
-    }
+    private val BoardPosition.isCold: Boolean
+        get() {
+            // TODO Check for position's hot/cold value in cache; if so, use cached value.
+            return reachablePositions.none { it.isCold }
+            // TODO Add hot/cold value for position to cache.
+        }
+
+    private val BoardPosition.adjacentPositions: List<BoardPosition>
+        get() = listOf(
+            BoardPosition(firstPile - 1, secondPile - 1),
+            BoardPosition(firstPile - 1, secondPile),
+            BoardPosition(firstPile, secondPile - 1)
+        )
+
+    private val BoardPosition.reachablePositions: Sequence<BoardPosition>
+        get() {
+            val bothPileMoves = (1..minOf(firstPile, secondPile))
+                .asSequence()
+                .map { BoardPosition(firstPile - it, secondPile - it) }
+            val firstPileMoves = (1..firstPile)
+                .asSequence()
+                .map { BoardPosition(firstPile - it, secondPile) }
+            val secondPileMoves = (1..secondPile)
+                .asSequence()
+                .map { BoardPosition(firstPile, secondPile - it) }
+            return bothPileMoves + firstPileMoves + secondPileMoves
+        }
+
+    private fun BoardPosition.moveTo(other: BoardPosition): Move =
+        Move(firstPile - other.firstPile, secondPile - other.secondPile)
 
 }
 
 private const val FINISHED_STATE_MESSAGE = "No decision can be made for a finished game state."
-
-private val BoardPosition.reachablePositions: Sequence<BoardPosition>
-    get() {
-        val bothPileMoves = (1..minOf(firstPile, secondPile))
-            .asSequence()
-            .map { BoardPosition(firstPile - it, secondPile - it) }
-        val firstPileMoves = (1..firstPile)
-            .asSequence()
-            .map { BoardPosition(firstPile - it, secondPile) }
-        val secondPileMoves = (1..secondPile)
-            .asSequence()
-            .map { BoardPosition(firstPile, secondPile - it) }
-        return bothPileMoves + firstPileMoves + secondPileMoves
-    }
-
-private val BoardPosition.adjacentPositions: List<BoardPosition>
-    get() = listOf(
-        BoardPosition(firstPile - 1, secondPile - 1),
-        BoardPosition(firstPile - 1, secondPile),
-        BoardPosition(firstPile, secondPile - 1)
-    )
-
-private fun BoardPosition.moveTo(other: BoardPosition): Move =
-    Move(firstPile - other.firstPile, secondPile - other.secondPile)
