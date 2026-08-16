@@ -50,20 +50,19 @@ class HotColdPlayerStrategy(
             FINISHED_STATE_MESSAGE
         }
         val position = state.position
-        val destination = if (position.isCold) {
+        val destination = if (position.isCold()) {
             position.adjacentPositions.random()
         } else {
-            position.reachablePositions.first { it.isCold }
+            position.reachablePositions.first { it.isCold() }
         }
         return PlayerDecision.MoveDecision(position.moveTo(destination))
     }
 
-    private val BoardPosition.isCold: Boolean
-        get() {
-            // TODO Check for position's hot/cold value in cache; if so, use cached value.
-            return reachablePositions.none { it.isCold }
-            // TODO Add hot/cold value for position to cache.
-        }
+    private fun BoardPosition.isCold(): Boolean {
+        // TODO Check for position's hot/cold value in cache; if so, use cached value.
+        return reachablePositions.none { it.isCold() }
+        // TODO Add hot/cold value for position to cache.
+    }
 
     private val BoardPosition.adjacentPositions: List<BoardPosition>
         get() = listOf(
