@@ -24,11 +24,9 @@ import edu.cnm.deepdive.wythoff.model.Move
  *
  * @property name player display name.
  */
-class HotColdPlayerStrategy(
+open class HotColdPlayerStrategy(
     override val name: String,
 ) : PlayerStrategy {
-
-    // TODO Add properties for managing the memoization cache.
 
     /**
      * Selects the next decision from the specified [state].
@@ -58,11 +56,10 @@ class HotColdPlayerStrategy(
         return PlayerDecision.MoveDecision(position.moveTo(destination))
     }
 
-    private fun BoardPosition.isCold(): Boolean {
-        // TODO Check for position's hot/cold value in cache; if so, use cached value.
-        return reachablePositions.none { it.isCold() }
-        // TODO Add hot/cold value for position to cache.
-    }
+    protected open fun BoardPosition.isCold(): Boolean = isColdUncached()
+
+    protected fun BoardPosition.isColdUncached(): Boolean =
+        reachablePositions.none { it.isCold() }
 
     private val BoardPosition.adjacentPositions: List<BoardPosition>
         get() = listOf(
