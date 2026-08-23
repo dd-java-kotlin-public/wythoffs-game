@@ -55,9 +55,7 @@ open class HotColdPlayerStrategy(
      *
      * @return `true` if this position is cold; otherwise `false`.
      */
-    protected open fun BoardPosition.isCold(): Boolean = isColdUncached()
-
-    protected fun BoardPosition.isColdUncached(): Boolean =
+    protected open fun isCold(position: BoardPosition): Boolean =
         TODO("Not yet implemented; implement as specified.")
 
 }
