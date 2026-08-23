@@ -24,9 +24,9 @@ import edu.cnm.deepdive.wythoff.model.BoardPosition
  */
 class HotColdCachingPlayerStrategy(name: String) : HotColdPlayerStrategy(name) {
 
-    override fun BoardPosition.isCold(): Boolean {
+    override fun isCold(position: BoardPosition): Boolean {
         // TODO Check for the position's hot/cold value in cache; if so, use it.
-        return isColdUncached()
+        return super.isCold(position)
         // TODO Add the position's hot/cold value to the cache.
     }
 
