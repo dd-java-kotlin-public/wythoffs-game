@@ -15,6 +15,7 @@
  */
 package edu.cnm.deepdive.wythoff.strategy
 
+import edu.cnm.deepdive.wythoff.model.BoardPosition
 import edu.cnm.deepdive.wythoff.model.GameState
 
 /**
@@ -22,7 +23,7 @@ import edu.cnm.deepdive.wythoff.model.GameState
  *
  * @property name player display name.
  */
-class HotColdPlayerStrategy(
+open class HotColdPlayerStrategy(
     override val name: String,
 ) : PlayerStrategy {
 
@@ -48,6 +49,16 @@ class HotColdPlayerStrategy(
         // TODO If the position is cold, move to an adjacent position.
         TODO("Not yet implemented; implement as specified.")
     }
+
+    /**
+     * Determines whether this position is cold.
+     *
+     * @return `true` if this position is cold; otherwise `false`.
+     */
+    protected open fun BoardPosition.isCold(): Boolean = isColdUncached()
+
+    protected fun BoardPosition.isColdUncached(): Boolean =
+        TODO("Not yet implemented; implement as specified.")
 
 }
 

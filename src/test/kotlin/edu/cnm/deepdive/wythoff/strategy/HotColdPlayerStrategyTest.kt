@@ -60,8 +60,28 @@ class HotColdPlayerStrategyTest {
     }
 
     @ParameterizedTest
+    @CsvSource(
+        "5, 5, 5",
+        "7, 7, 7",
+        "4, 5, 3",
+        "7, 10, 3",
+    )
+    fun `getNextDecision selects multi-heap move out of alternatives from hot position`(
+        firstPile: Int,
+        secondPile: Int,
+        expectedFromBothPiles: Int,
+    ) {
+        val strategy = HotColdPlayerStrategy(PLAYER_NAME)
+
+        val decision = strategy.getNextDecision(GameState(firstPile, secondPile))
+        val move = moveFrom(decision)
+
+        assertEquals(Move(expectedFromBothPiles, expectedFromBothPiles), move)
+    }
+
+    @ParameterizedTest
     @CsvSource("1, 2", "5, 3")
-    fun `getNextDecision returns legal move from cold position`(
+    fun `getNextDecision returns legal move to adjacent position from cold position`(
         firstPile: Int,
         secondPile: Int,
     ) {
