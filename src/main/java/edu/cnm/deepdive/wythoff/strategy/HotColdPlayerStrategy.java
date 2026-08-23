@@ -31,7 +31,6 @@ public class HotColdPlayerStrategy implements PlayerStrategy {
       "No decision can be made for a finished game state.";
 
   private final String name;
-  // TODO Add fields for managing the memoization cache.
 
   /**
    * Creates an instance using the specified display name.
@@ -102,12 +101,10 @@ public class HotColdPlayerStrategy implements PlayerStrategy {
     );
   }
 
-  private boolean isCold(BoardPosition position) {
-    // TODO Check for position's hot/cold value in cache; if so, use cached value.
+  protected boolean isCold(BoardPosition position) {
     return reachablePositions(position)
         .stream()
         .noneMatch(this::isCold);
-    // TODO Add hot/cold value for position to cache.
   }
 
   private static Move moveBetween(BoardPosition start, BoardPosition destination) {
