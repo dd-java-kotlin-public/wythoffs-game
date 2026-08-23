@@ -15,6 +15,7 @@
  */
 package edu.cnm.deepdive.wythoff.strategy;
 
+import edu.cnm.deepdive.wythoff.model.BoardPosition;
 import edu.cnm.deepdive.wythoff.model.GameState;
 
 /**
@@ -62,6 +63,16 @@ public class HotColdPlayerStrategy implements PlayerStrategy {
     // TODO Determine whether the position is hot or cold.
     // TODO If the position is hot, select a move that leads to a cold state.
     // TODO If the position is cold, move to an adjacent position.
+    throw new UnsupportedOperationException("Not yet implemented"); // TODO Implement as specified.
+  }
+
+  /**
+   * Determines whether the specified position is cold.
+   *
+   * @param position board position to classify.
+   * @return {@code true} if {@code position} is cold; otherwise {@code false}.
+   */
+  protected boolean isCold(BoardPosition position) {
     throw new UnsupportedOperationException("Not yet implemented"); // TODO Implement as specified.
   }
 

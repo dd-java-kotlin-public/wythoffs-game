@@ -38,7 +38,7 @@ class HotColdPlayerStrategyTest {
   @Test
   @DisplayName("getNextDecision throws exception on finished state")
   void getNextDecision_finishedState_throwsException() {
-    HotColdPlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
+    PlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
 
     assertThrows(IllegalStateException.class, () -> strategy.getNextDecision(new GameState(0, 0)));
   }
@@ -56,7 +56,7 @@ class HotColdPlayerStrategyTest {
       int secondPile,
       int expectedFromFirstPile,
       int expectedFromSecondPile) {
-    HotColdPlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
+    PlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
 
     PlayerDecision decision = strategy.getNextDecision(new GameState(firstPile, secondPile));
     Move move = moveFrom(decision);
@@ -65,11 +65,30 @@ class HotColdPlayerStrategyTest {
   }
 
   @ParameterizedTest
+  @CsvSource({
+      "5, 5, 5",
+      "7, 7, 7",
+      "4, 5, 3",
+      "7, 10, 3"
+  })
+  @DisplayName("getNextDecision selects multi-heap move out of alternatives from hot position")
+  void getNextDecision_hotPosition_selectsMultiHeapMove(
+      int firstPile,
+      int secondPile,
+      int expectedFromBothPiles) {
+    PlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
+
+    PlayerDecision decision = strategy.getNextDecision(new GameState(firstPile, secondPile));
+    Move move = moveFrom(decision);
+
+    assertEquals(new Move(expectedFromBothPiles, expectedFromBothPiles), move);
+  }
+
+  @ParameterizedTest
   @CsvSource({"1, 2", "5, 3"})
-  @DisplayName("getNextDecision returns legal move from cold position")
-  void getNextDecision_coldPosition_returnsLegalMove(
-      int firstPile, int secondPile) {
-    HotColdPlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
+  @DisplayName("getNextDecision returns legal move to adjacent position from cold position")
+  void getNextDecision_coldPosition_returnsLegalMoveToAdjacent(int firstPile, int secondPile) {
+    PlayerStrategy strategy = new HotColdPlayerStrategy(PLAYER_NAME);
     BoardPosition position = new BoardPosition(firstPile, secondPile);
 
     PlayerDecision decision = strategy.getNextDecision(new GameState(position));
